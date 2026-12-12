@@ -7,9 +7,17 @@
 
 BotAnimations is a SwiftUI package for adding animated mascots to an iOS 17+ or macOS 14+ app. Shapes and expressions are drawn at runtime, with no external dependencies.
 
+![Built-in mascots](docs/images/mascots.png)
+
 ## Try the demo
 
 Open `Demo/BotAnimationsDemo.xcodeproj` in Xcode, choose the `BotAnimationsDemo` scheme, and run it on **My Mac** or an iOS simulator. The demo app, Bot Studio, is in French. Its **Mouvement** (Motion), **Style** and **Yeux** (Eyes) tabs let you combine settings and see the result on the mascot. **Copier le code** (Copy code) exports a SwiftUI view with the selected style, motion and expression.
+
+<p align="center">
+  <img src="docs/images/studio-orbit.png" width="280" alt="Bot Studio with the Orbit mascot">
+  &nbsp;&nbsp;
+  <img src="docs/images/studio-ghost.png" width="280" alt="Bot Studio Style tab with the Ghost mascot and its sheet motion slider">
+</p>
 
 ## Add the package
 
@@ -54,6 +62,8 @@ struct AssistantMascot: View {
 | `.surprised` | A startle on entering the state, then a stretched body and wide-open eyes |
 | `.resting` | Closed eyes and slow breathing |
 | `.loading` | The mascot shrinks into a dot between three animated dots |
+
+![The Orbit mascot in each state](docs/images/states.png)
 
 `BotGaze` takes axes from `-1` to `1`. Positive values point right and down. An explicit target overrides the spontaneous gaze, including `.center`. Pass `nil` when tracking ends to return to the current state's gaze. Your app drives `state`, `gaze` and `intensity` from its own events or audio levels. `BotView` interpolates changes of state, expression and gaze. Still poses are available with `isAnimated: false`, and are used automatically when the system **Reduce Motion** setting is on.
 
@@ -105,6 +115,8 @@ struct RequestMascot: View {
 ## Trigger a body gesture
 
 The available body gestures are the jump in place (`.jump`), the spinning jump (`.spinningJump`), the forward flip (`.salto`), the double-spin jump (`.doubleSpin`), the nod (`.nod`), the head shake (`.shakeHead`), the greeting (`.greet`) and the celebration (`.celebrate`). Bot Studio lists them in its **Mouvement** tab.
+
+![The forward flip, frame by frame](docs/images/salto.png)
 
 In your app, create a new `BotBodyAction` each time you trigger one. The gesture plays once, then the mascot resumes its current motion. Gestures are paused during loading and while **Reduce Motion** is on.
 
