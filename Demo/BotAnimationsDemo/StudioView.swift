@@ -252,7 +252,7 @@ struct StudioView: View {
 
                 StudioSlider(
                     "Position dans le geste",
-                    value: Binding(get: { elapsed }, set: seekPreview),
+                    value: Binding(get: { elapsed }, set: { seekPreview(to: $0) }),
                     range: 0...gesture.duration,
                     display: .seconds
                 )
