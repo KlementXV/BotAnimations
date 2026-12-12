@@ -5,17 +5,17 @@
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
 ![iOS 17+ | macOS 14+](https://img.shields.io/badge/platforms-iOS%2017%2B%20%7C%20macOS%2014%2B-lightgrey.svg)
 
-BotAnimations est un package SwiftUI pour ajouter des mascottes animées à une application iOS 17+ ou macOS 14+. Les silhouettes et les expressions sont dessinées à l’exécution, sans dépendance externe.
+BotAnimations is a SwiftUI package for adding animated mascots to an iOS 17+ or macOS 14+ app. Shapes and expressions are drawn at runtime, with no external dependencies.
 
-## Essayer la démo
+## Try the demo
 
-Ouvrez `Demo/BotAnimationsDemo.xcodeproj` dans Xcode, choisissez le schéma `BotAnimationsDemo`, puis lancez-le sur **My Mac** ou sur un simulateur iOS. Les onglets **Mouvement**, **Style** et **Yeux** permettent de combiner les réglages et de voir le résultat sur la mascotte. **Copier le code** exporte une vue SwiftUI avec le style, le mouvement et l’expression sélectionnés.
+Open `Demo/BotAnimationsDemo.xcodeproj` in Xcode, choose the `BotAnimationsDemo` scheme, and run it on **My Mac** or an iOS simulator. The demo app, Bot Studio, is in French. Its **Mouvement** (Motion), **Style** and **Yeux** (Eyes) tabs let you combine settings and see the result on the mascot. **Copier le code** (Copy code) exports a SwiftUI view with the selected style, motion and expression.
 
-## Intégrer le package
+## Add the package
 
-Dans votre projet Xcode, choisissez **File → Add Package Dependencies**, collez l’adresse `https://github.com/KlementXV/BotAnimations`, puis ajoutez le produit `BotAnimations` à la cible de votre application. Le package utilise Swift 6.
+In your Xcode project, choose **File → Add Package Dependencies**, paste `https://github.com/KlementXV/BotAnimations`, then add the `BotAnimations` product to your app target. The package uses Swift 6.
 
-Avec Swift Package Manager, ajoutez la dépendance dans `Package.swift` :
+With Swift Package Manager, add the dependency to `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/KlementXV/BotAnimations", branch: "main")
@@ -27,7 +27,7 @@ import SwiftUI
 
 struct AssistantMascot: View {
     let isSpeaking: Bool
-    let speechLevel: Double  // De 0 à 1
+    let speechLevel: Double  // From 0 to 1
 
     var body: some View {
         BotView(
@@ -42,54 +42,54 @@ struct AssistantMascot: View {
 }
 ```
 
-| État | Mouvement |
+| State | Motion |
 | --- | --- |
-| `.idle` | Respiration et clignements |
-| `.listening` | Inclinaison attentive et yeux ouverts |
-| `.thinking` | Regard qui cherche vers le haut et sur les côtés |
-| `.speaking` | Pulsations du corps réglées par `intensity` |
-| `.reading` | Regard baissé qui balaie les lignes de gauche à droite, puis revient à la ligne suivante |
-| `.happy` | Rebond joyeux |
-| `.sad` | Corps affaissé, regard baissé et longs soupirs |
-| `.surprised` | Sursaut à l’entrée dans l’état, puis corps étiré et yeux grands ouverts |
-| `.resting` | Yeux fermés et respiration lente |
-| `.loading` | La mascotte se contracte en un point au milieu de trois points animés |
+| `.idle` | Breathing and blinking |
+| `.listening` | Attentive tilt with open eyes |
+| `.thinking` | Gaze searching upward and to the sides |
+| `.speaking` | Body pulses driven by `intensity` |
+| `.reading` | Lowered gaze that sweeps each line from left to right, then returns to the next line |
+| `.happy` | Cheerful bounce |
+| `.sad` | Slumped body, lowered gaze and long sighs |
+| `.surprised` | A startle on entering the state, then a stretched body and wide-open eyes |
+| `.resting` | Closed eyes and slow breathing |
+| `.loading` | The mascot shrinks into a dot between three animated dots |
 
-`BotGaze` accepte des axes de `-1` à `1`. Les valeurs positives pointent vers la droite et vers le bas. Une cible explicite prend la main sur le regard spontané, y compris avec `.center`. Passez `nil` à la fin du suivi pour retrouver le regard de l’état en cours. L’application pilote `state`, `gaze` et `intensity` à partir de ses propres événements ou niveaux audio. `BotView` interpole les changements d’état, d’expression et de regard. Les poses fixes sont disponibles avec `isAnimated: false` et s’activent automatiquement avec le réglage système **Réduire les animations**.
+`BotGaze` takes axes from `-1` to `1`. Positive values point right and down. An explicit target overrides the spontaneous gaze, including `.center`. Pass `nil` when tracking ends to return to the current state's gaze. Your app drives `state`, `gaze` and `intensity` from its own events or audio levels. `BotView` interpolates changes of state, expression and gaze. Still poses are available with `isAnimated: false`, and are used automatically when the system **Reduce Motion** setting is on.
 
-## Régler la mobilité au repos
+## Adjust idle motion
 
-`idleMotion` est une valeur `Double` de `0.0` à `1.0`. À `0.0`, la respiration, les inclinaisons et le regard spontanés s’arrêtent dans les états `.idle` et `.resting`. `0.5` est la valeur par défaut et `1.0` accentue ces mouvements. Le curseur **Mouvement → Mobilité au repos** permet d’essayer les valeurs intermédiaires dans Bot Studio.
+`idleMotion` is a `Double` from `0.0` to `1.0`. At `0.0`, spontaneous breathing, tilting and gaze stop in the `.idle` and `.resting` states. `0.5` is the default, and `1.0` exaggerates these movements. In Bot Studio, the **Mouvement → Mobilité au repos** slider lets you try values in between.
 
 ```swift
 BotView(style: .orbit, state: .idle, idleMotion: 0.25)
 ```
 
-À `0.0`, l’app peut toujours diriger le regard et déclencher des gestes ponctuels. Le réglage système **Réduire les animations** prend le dessus sur la mobilité.
+At `0.0`, your app can still direct the gaze and trigger one-shot gestures. The system **Reduce Motion** setting takes precedence over idle motion.
 
-## Régler la vitesse des clignements
+## Adjust blink speed
 
-`blinkSpeed` règle la vitesse des clignements automatiques indépendamment de `idleMotion`. `0.0` les désactive, `1.0` correspond au rythme par défaut et `2.0` joue deux fois plus vite. Le curseur **Yeux → Vitesse du clignement** accepte toute valeur intermédiaire.
+`blinkSpeed` sets the speed of automatic blinks, independently of `idleMotion`. `0.0` turns them off, `1.0` is the default rhythm, and `2.0` blinks twice as fast. The **Yeux → Vitesse du clignement** slider accepts any value in between.
 
 ```swift
 BotView(style: .orbit, state: .idle, idleMotion: 0, blinkSpeed: 0.75)
 ```
 
-## Figer la mascotte
+## Freeze the mascot
 
-`isFrozen` conserve la dernière pose affichée, y compris les yeux, le regard et les points de chargement, et arrête le `TimelineView` qui fournit les images d’animation. Avec `isFrozen: true` dès la création, la mascotte démarre en pose statique. En désactivant le mode figé, la mascotte rejoint les réglages et l’état courants. Les gestes ponctuels se déclenchent quand la mascotte est active.
+`isFrozen` keeps the last displayed pose, including the eyes, gaze and loading dots, and stops the `TimelineView` that supplies animation frames. With `isFrozen: true` from the start, the mascot begins in a still pose. When freezing is turned off, the mascot catches up with the current settings and state. One-shot gestures play once the mascot is active.
 
 ```swift
 BotView(style: .orbit, state: .loading, isFrozen: isSavingEnergy)
 ```
 
-Dans Bot Studio, le réglage est disponible sous **Mouvement → Mode figé**.
+In Bot Studio, this setting is under **Mouvement → Mode figé**.
 
-## Afficher un chargement
+## Show loading
 
-Passez `.loading` pendant l’attente, puis revenez à l’état souhaité. La mascotte fait un petit saut et pivote sur place vers la droite. Elle passe de profil puis de dos avant de revenir de face et d’atterrir sous la forme du point central. Les points reprennent sa couleur ou son dégradé. La vue conserve son cadre pendant la transition. Avec **Réduire les animations**, les trois points restent fixes.
+Pass `.loading` while waiting, then return to the state you want. The mascot hops and spins in place to the right. It turns to its profile, then its back, before facing front again and landing as the center dot. The dots take on its color or gradient. The view keeps its frame during the transition. With **Reduce Motion**, the three dots stay still.
 
-Quand le chargement se termine, les points se rejoignent. La silhouette se reforme avec un léger pivot vers la droite. Les yeux s’ouvrent pendant que la mascotte revient de face.
+When loading ends, the dots merge. The silhouette re-forms with a slight turn to the right, and the eyes open as the mascot faces front again.
 
 ```swift
 struct RequestMascot: View {
@@ -102,11 +102,11 @@ struct RequestMascot: View {
 }
 ```
 
-## Déclencher un geste du corps
+## Trigger a body gesture
 
-L’onglet **Mouvement** de Bot Studio propose le saut sur place (`.jump`), le saut avec rotation (`.spinningJump`), le salto arrière (`.salto`), le saut avec double rotation (`.doubleSpin`), le hochement (`.nod`), le signe « non » (`.shakeHead`), le salut (`.greet`) et la célébration (`.celebrate`).
+The available body gestures are the jump in place (`.jump`), the spinning jump (`.spinningJump`), the forward flip (`.salto`), the double-spin jump (`.doubleSpin`), the nod (`.nod`), the head shake (`.shakeHead`), the greeting (`.greet`) and the celebration (`.celebrate`). Bot Studio lists them in its **Mouvement** tab.
 
-Dans votre app, créez un `BotBodyAction` à chaque déclenchement. Le geste se joue une fois puis laisse la mascotte reprendre le mouvement en cours. Les gestes sont suspendus pendant le chargement et quand **Réduire les animations** est actif.
+In your app, create a new `BotBodyAction` each time you trigger one. The gesture plays once, then the mascot resumes its current motion. Gestures are paused during loading and while **Reduce Motion** is on.
 
 ```swift
 struct JumpingMascot: View {
@@ -117,30 +117,34 @@ struct JumpingMascot: View {
             BotView(style: .orbit, state: .listening, bodyAction: bodyAction)
                 .frame(width: 160, height: 160)
 
-            Button("Saut sur place") { bodyAction = BotBodyAction(.jump) }
-            Button("Saut avec rotation") { bodyAction = BotBodyAction(.spinningJump) }
+            Button("Jump") { bodyAction = BotBodyAction(.jump) }
+            Button("Forward flip") { bodyAction = BotBodyAction(.salto) }
         }
     }
 }
 ```
 
-Dans Bot Studio, sélectionnez un geste du corps ou des yeux pour l’examiner sur une pose fixe. L’aperçu permet de le lire au ralenti, de le mettre en pause ou de choisir un instant avec le curseur. Dans SwiftUI, `animationPreview: BotAnimationPreview(elapsed: 0.25)` affiche le quart de seconde d’un geste fourni à `BotView`. La propriété `duration` indique sa durée en secondes.
+In Bot Studio, select a body or eye gesture to inspect it on a still pose. The preview can play it in slow motion, pause it, or scrub to any moment with the slider. In SwiftUI, `animationPreview: BotAnimationPreview(elapsed: 0.25)` shows a gesture passed to `BotView` a quarter of a second in. Its `duration` property gives its length in seconds.
 
-## Dessiner une mascotte
+## Draw a mascot
 
-Utilisez un des styles intégrés (`.orbit`, `.pebble`, `.spark`, `.droplet`) ou créez le vôtre. Le corps accepte une couleur unie ou un dégradé linéaire en degrés. Un dégradé à `0°` va de gauche à droite et un dégradé à `90°` de haut en bas.
+Use one of the built-in styles (`.orbit`, `.pebble`, `.spark`, `.droplet`) or create your own. The body accepts a solid color or a linear gradient with an angle in degrees. A `0°` gradient runs from left to right and a `90°` gradient from top to bottom.
 
-Les modèles **Dôme** (`.dome`), **Double dôme** (`.doubleDome`), **Haricot** (`.bean`) et **Rosace** (`.rosette`) sont disponibles dans la galerie de Bot Studio et dans `BotStyle`. Leurs contours sont aussi utilisables séparément dans `BotSilhouette`. Les deux dômes reprennent le motif de l’arche. [Les Buddies de Murmur](https://github.com/getumbrel/murmur/blob/master/docs/DESIGN.md#buddy)
+The **Dome** (`.dome`), **Double dome** (`.doubleDome`), **Bean** (`.bean`) and **Rosette** (`.rosette`) models are available in the Bot Studio gallery and in `BotStyle`. Their outlines can also be used on their own through `BotSilhouette`. Both domes reuse the arch motif of [Murmur's Buddies](https://github.com/getumbrel/murmur/blob/master/docs/DESIGN.md#buddy).
 
-Le modèle **Fantôme** (`.ghost`) est proposé aux mêmes endroits.
+The **Ghost** model (`.ghost`) is offered in the same places. Its sheet flutters on its own: the hem ripples, shivers and sways while the head stays still. Use `.ghost(sheetMotion:)` to choose how much it moves, from `0` (still) to `2` (twice the default). `.ghost` is the same as `sheetMotion: 1`.
 
-**Balise** (`.beacon`), **Pousse** (`.sprout`) et **Houppette** (`.tuft`) forment une famille inspirée des Buddies. Ils partagent un corps en arche, deux petits pieds, des yeux en capsule et un éclairage doux. Bot Studio les présente dans **Mascottes inspirées de Murmur**. [Les Buddies de Murmur](https://github.com/getumbrel/murmur/blob/master/docs/DESIGN.md#buddy)
+```swift
+BotStyle(silhouette: .ghost(sheetMotion: 1.5), bodyFill: .solid(.mint))
+```
 
-Les silhouettes proposées comprennent aussi `.heart`, `.cloud`, `.roundedRectangle(cornerRadius:)` et `.polygon(sides:rounding:)`. Le rayon du rectangle va de `0` à `0.5` du plus petit côté et le polygone accepte de 3 à 16 côtés. La superellipse (`.superellipse(exponent:)`) évolue de l’ovale au carré doux avec un exposant de 2 à 8. L’étoile (`.star(points:innerRadius:)`) accepte de 3 à 12 branches et un rayon intérieur de `0.4` à `0.85` du rayon extérieur. Pour un dessin libre, fournissez une fermeture `BotSilhouette { rect in … }` qui renvoie un `Path` dans le rectangle reçu.
+**Beacon** (`.beacon`), **Sprout** (`.sprout`) and **Tuft** (`.tuft`) form a family inspired by Murmur's Buddies. They share an arched body, two small feet, capsule eyes and soft lighting. Bot Studio shows them under **Mascottes inspirées de Murmur**.
 
-Les yeux peuvent être en capsule, ronds, ovales, carrés arrondis ou en losange. L’espacement, les dimensions et le décalage vertical s’expriment en fractions de la taille du corps. Lorsqu’on omet `eyeVerticalOffset`, le style reprend la hauteur recommandée par la silhouette. Le placement s’ajuste pour garder les deux yeux ensemble si le regard ou leurs dimensions les rapprochent du contour. Le Studio permet de régler leur largeur, leur hauteur et leur position verticale.
+The built-in silhouettes also include `.heart`, `.cloud`, `.roundedRectangle(cornerRadius:)` and `.polygon(sides:rounding:)`. The rectangle's radius ranges from `0` to `0.5` of its shorter side, and the polygon accepts 3 to 16 sides. The superellipse (`.superellipse(exponent:)`) goes from an oval to a soft square as its exponent goes from 2 to 8. The star (`.star(points:innerRadius:)`) accepts 3 to 12 points and an inner radius from `0.4` to `0.85` of the outer radius. For a freeform shape, pass a `BotSilhouette { rect in … }` closure that returns a `Path` inside the given rectangle.
 
-Pour donner des ailes à une mascotte, ajoutez `wings: .feathered` ou `wings: .butterfly` à la silhouette de votre choix. Le Studio permet de régler le type d’ailes, leur taille et leur point d’attache. Les ailes reprennent le remplissage du corps lorsque leur couleur est omise et se replient pendant le passage aux points de chargement.
+Eyes can be capsules, circles, ovals, rounded squares or diamonds. Their spacing, size and vertical offset are fractions of the body size. When you omit `eyeVerticalOffset`, the style uses the height the silhouette recommends. Placement adjusts to keep both eyes together inside the outline when the gaze or their size brings them close to its edge. Bot Studio lets you adjust their width, height and vertical position.
+
+To give a mascot wings, add `wings: .feathered` or `wings: .butterfly` to any silhouette. Bot Studio lets you choose the wing type, size and hinge point. When their color is omitted, wings use the body fill. They fold away during the transition to the loading dots.
 
 ```swift
 import BotAnimations
@@ -157,13 +161,13 @@ let customStyle = BotStyle(
 )
 ```
 
-Les appels existants qui utilisent `bodyColor` restent valides. Attribuer une valeur à `style.bodyColor` applique une couleur unie. `style.bodyFill` permet de changer le dégradé.
+Existing code that uses `bodyColor` still works. Assigning `style.bodyColor` applies a solid color. Use `style.bodyFill` to change the gradient.
 
-## Animer les yeux
+## Animate the eyes
 
-Le paramètre `expression` permet de combiner n’importe quel mouvement du corps avec un regard neutre, joyeux, surpris, sceptique, concentré, somnolent ou triste. `.automatic` reprend l’expression associée au mouvement.
+The `expression` parameter combines any body motion with a neutral, happy, surprised, skeptical, focused, sleepy or sad look. `.automatic` uses the expression that goes with the motion.
 
-Pour un geste ponctuel, transmettez un `BotEyeAction`. Créez une nouvelle action à chaque déclenchement pour rejouer le même geste. Les gestes disponibles sont le clignement simple ou double, le clin d’œil de chaque côté (vu de face), le regard qui explore et les yeux levés au ciel. Un nouveau geste part de la pose visible. Les yeux retrouvent ensuite l’expression et le regard en cours.
+For a one-shot gesture, pass a `BotEyeAction`. Create a new action each time to replay the same gesture. The available gestures are a single or double blink, a wink on either side (as seen from the front), a wandering look and an eye roll. A new gesture starts from the visible pose. The eyes then return to the current expression and gaze.
 
 ```swift
 struct ThinkingMascot: View {
@@ -179,7 +183,7 @@ struct ThinkingMascot: View {
             )
             .frame(width: 160, height: 160)
 
-            Button("Clin d’œil gauche") {
+            Button("Wink left") {
                 eyeAction = BotEyeAction(.winkLeft)
             }
         }
@@ -187,22 +191,22 @@ struct ThinkingMascot: View {
 }
 ```
 
-Les expressions restent visibles avec **Réduire les animations**. Les gestes ponctuels sont suspendus lorsque ce réglage est actif ou lorsque `isAnimated` vaut `false`.
+Expressions stay visible with **Reduce Motion**. One-shot gestures are paused while that setting is on or when `isAnimated` is `false`.
 
-Pour les tests du moteur, exécutez `swift test` à la racine du package.
+## Development
 
-## Développement
+Run the engine tests from the package root:
 
 ```bash
 swift test
 ```
 
-La démo se trouve dans `Demo/BotAnimationsDemo.xcodeproj` et utilise le package local. L’intégration continue lance les tests et compile la démo pour le simulateur iOS à chaque push et pull request.
+The demo is in `Demo/BotAnimationsDemo.xcodeproj` and uses the local package. Continuous integration runs the tests and builds the demo for the iOS simulator on every push and pull request.
 
-## Crédits
+## Credits
 
-Les mascottes Balise, Pousse, Houppette et les modèles en arche s’inspirent des [Buddies de Murmur](https://github.com/getumbrel/murmur/blob/master/docs/DESIGN.md#buddy) (licence MIT).
+The Beacon, Sprout and Tuft mascots and the arched models are inspired by [Murmur's Buddies](https://github.com/getumbrel/murmur/blob/master/docs/DESIGN.md#buddy) (MIT License).
 
-## Licence
+## License
 
-BotAnimations est distribué sous licence MIT. Voir [LICENSE](LICENSE).
+BotAnimations is released under the MIT License. See [LICENSE](LICENSE).
