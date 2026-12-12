@@ -26,8 +26,10 @@ In your Xcode project, choose **File → Add Package Dependencies**, paste `http
 With Swift Package Manager, add the dependency to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/KlementXV/BotAnimations", branch: "main")
+.package(url: "https://github.com/KlementXV/BotAnimations", from: "1.0.0")
 ```
+
+Use `branch: "main"` instead to follow the latest changes before the next release.
 
 ```swift
 import BotAnimations
@@ -214,6 +216,17 @@ swift test
 ```
 
 The demo is in `Demo/BotAnimationsDemo.xcodeproj` and uses the local package. Continuous integration runs the tests and builds the demo for the iOS simulator on every push and pull request.
+
+### Releases
+
+Push a version tag to publish a release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release workflow runs the tests, then creates a GitHub release for the tag with notes generated from the merged changes. Tags with a suffix, such as `v1.1.0-beta.1`, are published as prereleases. Swift Package Manager resolves versions from these tags.
 
 ## Credits
 
